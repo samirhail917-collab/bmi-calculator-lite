@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BMI Calculator Lite</title>
+<style>body{font-family:system-ui,Arial,sans-serif;background:#f3f8f3;color:#172;margin:0;display:grid;place-items:center;min-height:100vh;padding:20px;box-sizing:border-box}main{background:#fff;max-width:520px;width:100%;padding:28px;border-radius:18px;box-shadow:0 12px 35px rgba(20,80,40,.15)}h1{margin-top:0;color:#15803d}label{display:block;margin:16px 0 6px;font-weight:650;color:#123}input,button{width:100%;padding:12px;border:1px solid #bcd8c2;border-radius:10px;font-size:1rem;box-sizing:border-box}button{background:#16a34a;color:#fff;border:0;margin-top:20px;cursor:pointer;font-weight:700}#result{background:#dcfce7;color:#123;border-radius:12px;padding:16px;margin-top:20px;line-height:1.55}small{color:#456}</style></head>
+<body><main>
+<h1>⚖️ BMI Calculator Lite</h1><p>Work out your body mass index and see the usual healthy weight range for your height.</p>
+<label for="height">Height (cm)</label><input id="height" type="number" min="80" max="250" value="170">
+<label for="weight">Weight (kg)</label><input id="weight" type="number" min="20" max="400" value="68">
+<button id="calc" type="button">Calculate BMI</button><div id="result" aria-live="polite"></div>
+<p><small>BMI is a rough screening measure and does not account for muscle, age or body composition. It is not medical advice.</small></p>
+</main><script>
+const r=document.getElementById('result');
+function calc(){const h=Number(height.value)/100,w=Number(weight.value);if(!h||!w||h<.8||h>2.5||w<20||w>400){r.textContent='Please enter a realistic height and weight.';return;}
+const bmi=w/(h*h);let cat=bmi<18.5?'Underweight':bmi<25?'Healthy weight':bmi<30?'Overweight':'Obese';
+r.innerHTML='<strong>Your BMI is '+bmi.toFixed(1)+' — '+cat+'</strong><br>For your height, the usual healthy range is about '+(18.5*h*h).toFixed(1)+'–'+(24.9*h*h).toFixed(1)+' kg.';}
+calcBtn=document.getElementById('calc');calcBtn.addEventListener('click',calc);calc();
+</script></body></html>
